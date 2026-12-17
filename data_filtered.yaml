@@ -1,0 +1,9 @@
+path: .
+train: train_filtered/images
+val: valid/images
+test: test/images
+
+nc: 2
+names:
+  0: Healthy
+  1: Grasserie

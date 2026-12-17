@@ -1,0 +1,19 @@
+
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.DS_Store
+
+# Dataset
+train/
+train_filtered/
+valid/
+test/
+
+# Model weights
+*.pt
+
+# Training outputs
+runs/

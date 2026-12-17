@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SilkGuard AI | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>SilkGuard <b>AI</b></span>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav>
+            <a class="nav-link active" href="#overview">◈ &nbsp; Overview</a>
+            <a class="nav-link" href="#detection">✧ &nbsp; AI Detection</a>
+            <a class="nav-link" href="#results">▤ &nbsp; Detection Results</a>
+            <a class="nav-link" href="#analytics">▥ &nbsp; Analytics</a>
+            <a class="nav-link" href="#history">▤ &nbsp; Detection History</a>
+            <a class="nav-link" href="#about">◎ &nbsp; About Model</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content" id="overview">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            
+
+            <div class="admin">
+
+                <span class="notification">♧</span>
+
+                <div class="avatar">AI</div>
+
+                <div>
+                    <b>SilkGuard Admin</b>
+                    <small>Silkworm Health System</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            <div>
+                <p class="eyebrow">SMART SILKWORM FARMING</p>
+
+                <h1>
+                    Welcome to SilkGuard AI
+                    <span>✦</span>
+                </h1>
+
+                <p>
+                    Monitor silkworm health with intelligent disease detection.
+                </p>
+            </div>
+
+            <div class="date-pill">
+                ✧ &nbsp; AI POWERED DETECTION
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Detections</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+
+                <h2 id="totalDetections">0</h2>
+
+                <small>Detection sessions this visit</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Healthy Results</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+
+                <h2 id="healthyCount">0</h2>
+
+                <small>Healthy predictions</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Grasserie Results</span>
+                    <span class="stat-icon">⚠</span>
+                </div>
+
+                <h2 id="grasserieCount">0</h2>
+
+                <small>Grasserie predictions</small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Detection Model</span>
+                    <span class="stat-icon">✧</span>
+                </div>
+
+                <h2 class="model-name">YOLOv8</h2>
+
+                <small>Silkworm image detection</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI DETECTION SECTION -->
+
+        <section class="content-grid" id="detection">
+
+
+            <!-- CAMERA PANEL -->
+
+            <div class="panel camera-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">LIVE ANALYSIS</p>
+                        <h2>AI Detection Center</h2>
+                    </div>
+
+                    <span class="live-badge">
+                        ● LIVE CAMERA
+                    </span>
+
+                </div>
+
+
+                <!-- CAMERA PREVIEW -->
+
+                <div class="camera-container">
+
+                    <video
+                        id="camera"
+                        autoplay
+                        playsinline
+                        muted>
+                    </video>
+
+                    <canvas id="canvas" hidden></canvas>
+
+
+                    <div
+                        class="camera-placeholder"
+                        id="cameraPlaceholder">
+
+                        <div class="camera-symbol">◎</div>
+
+                        <h3>Camera Preview</h3>
+
+                        <p>
+                            Start your laptop camera to capture a silkworm image.
+                        </p>
+
+                    </div>
+
+
+                    <div class="camera-overlay">
+                        SILKGUARD AI · LIVE
+                    </div>
+
+                </div>
+
+
+                <!-- CAMERA BUTTONS -->
+
+                <div class="camera-buttons">
+
+                    <button
+                        class="btn-primary"
+                        id="startCamera">
+
+                        Start Camera
+
+                    </button>
+
+
+                    <button
+                        class="btn-secondary"
+                        id="captureImage"
+                        disabled>
+
+                        Capture Image
+
+                    </button>
+
+
+                    <button
+                        class="btn-outline"
+                        id="stopCamera"
+                        disabled>
+
+                        Stop Camera
+
+                    </button>
+
+
+                    <button
+                        class="btn-secondary"
+                        id="uploadButton">
+
+                        ↑ Upload Image
+
+                    </button>
+
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept="image/*"
+                        hidden>
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div class="preview-section">
+
+                    <p class="preview-label">
+                        CAPTURED IMAGE
+                    </p>
+
+                    <img
+                        id="capturedPreview"
+                        alt="Captured silkworm preview"
+                        hidden>
+
+                    <p id="previewMessage">
+                        No image captured yet.
+                    </p>
+
+                </div>
+
+
+                <!-- ANALYZE BUTTON -->
+
+                <button
+                    class="analyze-button"
+                    id="analyzeButton"
+                    disabled>
+
+                    ✧ &nbsp; Analyze Silkworm
+
+                </button>
+
+
+                <p class="camera-note">
+                    Use a clear, well-lit silkworm image for better detection.
+                </p>
+
+            </div>
+
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="right-column">
+
+
+                <!-- DETECTION RESULT -->
+
+                <div
+                    class="panel result-panel"
+                    id="results">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="eyebrow">AI DIAGNOSTICS</p>
+                            <h2>Detection Result</h2>
+                        </div>
+
+                        <span class="result-icon">✧</span>
+
+                    </div>
+
+
+                    <div
+                        class="result-placeholder"
+                        id="resultPlaceholder">
+
+                        <div class="result-symbol">◉</div>
+
+                        <h3>Awaiting Analysis</h3>
+
+                        <p>
+                            Capture a silkworm image and start analysis
+                            to view the prediction.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESULT CONTENT -->
+
+                    <div id="resultContent" hidden>
+
+
+                        <div
+                            class="prediction-status"
+                            id="predictionStatus">
+
+                            <span id="predictionIcon">✓</span>
+
+                            <div>
+
+                                <small>PREDICTED CLASS</small>
+
+                                <h2 id="predictionText">
+                                    Healthy
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIDENCE -->
+
+                        <div class="confidence-area">
+
+                            <div class="confidence-heading">
+
+                                <span>Detection Confidence</span>
+
+                                <b id="confidenceText">0%</b>
+
+                            </div>
+
+
+                            <div class="progress-track">
+
+                                <div id="confidenceBar"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <p
+                            class="result-message"
+                            id="resultMessage">
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- MODEL INFORMATION -->
+
+                <div
+                    class="panel model-panel"
+                    id="about">
+
+                    <p class="eyebrow">MODEL INFORMATION</p>
+
+                    <h2>AI Model Overview</h2>
+
+
+                    <div class="model-row">
+
+                        <span>Model Architecture</span>
+
+                        <b>YOLOv8n</b>
+
+                    </div>
+
+
+                    <div class="model-row">
+
+                        <span>Detection Classes</span>
+
+                        <b>2 Classes</b>
+
+                    </div>
+
+
+                    <div class="model-row">
+
+                        <span>Healthy Class</span>
+
+                        <b class="green-text">Healthy</b>
+
+                    </div>
+
+
+                    <div class="model-row">
+
+                        <span>Disease Class</span>
+
+                        <b class="yellow-text">Grasserie</b>
+
+                    </div>
+
+
+                    <div class="model-footer">
+
+                        <span class="status-dot"></span>
+
+                        Image detection system
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ANALYTICS DASHBOARD -->
+
+        <section
+            class="panel analytics-panel"
+            id="analytics">
+
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">PERFORMANCE OVERVIEW</p>
+                    <h2>Analytics Dashboard</h2>
+                </div>
+
+                <span class="result-icon">▥</span>
+
+            </div>
+
+
+            <!-- ANALYTICS CARDS -->
+
+            <div class="analytics-stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Detections</span>
+                        <span class="stat-icon">◈</span>
+                    </div>
+
+                    <h2 id="analyticsTotal">0</h2>
+
+                    <small>All analyzed images</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Healthy</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+
+                    <h2 id="analyticsHealthy">0</h2>
+
+                    <small>Healthy predictions</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Grasserie</span>
+                        <span class="stat-icon">⚠</span>
+                    </div>
+
+                    <h2 id="analyticsGrasserie">0</h2>
+
+                    <small>Grasserie predictions</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEALTHY VS GRASSERIE GRAPH -->
+
+            <div class="chart-container">
+
+                <h3>Healthy vs Grasserie Detections</h3>
+
+                <canvas id="detectionChart"></canvas>
+
+            </div>
+
+
+            <!-- DAILY GRAPH -->
+
+            <div class="chart-container">
+
+                <h3>Daily Detection Statistics</h3>
+
+                <canvas id="dailyChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DETECTION HISTORY -->
+
+        <section
+            class="panel history-panel"
+            id="history">
+
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">PREVIOUS ANALYSIS</p>
+                    <h2>Detection History</h2>
+                </div>
+
+                <span class="result-icon">▤</span>
+
+            </div>
+
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Detection ID</th>
+
+                            <th>Image Name</th>
+
+                            <th>Prediction</th>
+
+                            <th>Confidence</th>
+
+                            <th>Date & Time</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="historyTableBody">
+
+                        <tr>
+
+                            <td colspan="5">
+                                Loading detection history...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>© 2026 SilkGuard AI</span>
+
+            <span>
+                AI-Based Grasserie Disease Detection in Silkworms
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
